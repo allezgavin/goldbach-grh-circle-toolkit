@@ -21,6 +21,7 @@
     "GoldbachCircleToolkit.RadixFermatKit.shifted_spec",
     "GoldbachCircleToolkit.RadixFermatKit.period",
     "GoldbachCircleToolkit.RadixFermatKit.rejects",
+    "GoldbachCircleToolkit.RadixFermatKit.rejects_iff",
     "GoldbachCircleToolkit.RadixFermatKit.not_prime"
   ],
   "references": [

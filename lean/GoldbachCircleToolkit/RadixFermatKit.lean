@@ -95,13 +95,20 @@ theorem period {p : ℕ} (hp : Nat.Prime p) (b e : ℕ) :
 def rejects (n b : ℕ) (xs ys : List Block) : Bool :=
   (value xs % (n-1) == value ys % (n-1)) && (shifted n b xs != shifted n b ys)
 
+/-- The evaluator implements the comparison of full powers in both directions. -/
+theorem rejects_iff {n b : ℕ} {xs ys : List Block} :
+    rejects n b xs ys = true ↔
+      value xs ≡ value ys [MOD n-1] ∧
+        ¬ b ^ (value xs + 1) ≡ b ^ (value ys + 1) [MOD n] := by
+  simp only [rejects, Bool.and_eq_true, beq_iff_eq, bne_iff_ne, shifted_spec, Nat.ModEq, ne_eq]
+
 theorem not_prime {n b : ℕ} {xs ys : List Block} (h : rejects n b xs ys = true) :
     ¬ Nat.Prime n := by
   intro hp
-  simp only [rejects, Bool.and_eq_true, beq_iff_eq, bne_iff_ne, shifted_spec] at h
-  apply h.2
+  obtain ⟨eq, ne⟩ := rejects_iff.mp h
+  apply ne
   have u := period hp b (value xs)
-  rw [h.1] at u
+  rw [show value xs % (n-1) = value ys % (n-1) from eq] at u
   exact u.trans (period hp b (value ys)).symm
 
 end GoldbachCircleToolkit.RadixFermatKit

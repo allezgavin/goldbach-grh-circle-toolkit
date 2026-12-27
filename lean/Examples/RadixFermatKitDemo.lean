@@ -26,4 +26,16 @@ theorem inconclusive_example :
     341 = 11 * 31 ∧ rejects 341 2 [(10, 0, 34), (10, 1, 0)] [] = false := by
   decide +kernel
 
+/-- Without the shift, a zero exponent and a base divisible by the prime
+    would give unequal residues even at congruent exponents. -/
+theorem shift_needed :
+    5 ^ 4 % 5 ≠ 5 ^ 0 % 5 ∧ rejects 5 5 [(2, 0, 4)] [] = false := by
+  decide +kernel
+
+/-- A mismatch alone proves nothing when the exponents are incongruent. -/
+theorem congruence_needed :
+    shifted 7 2 [(2, 0, 1)] ≠ shifted 7 2 [] ∧
+      rejects 7 2 [(2, 0, 1)] [] = false := by
+  decide +kernel
+
 end GoldbachCircleToolkit.RadixFermatKit
